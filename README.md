@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/Release-v1.2.0-EC4141?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/Release-v1.2.1-EC4141?style=flat-square" />
   <img alt="LibXposed API 102" src="https://img.shields.io/badge/LibXposed-API%20102-262A30?style=flat-square" />
   <img alt="ABI" src="https://img.shields.io/badge/ABI-arm64--v8a-4B5563?style=flat-square" />
   <img alt="Android" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square" />
@@ -27,13 +27,13 @@
 ### 1. 极致低运存架构
 - **零独立进程 & 无桌面图标**：不驻留任何后台模块进程（平时 0 MB）；所有配置、脚本与换源记忆均直接存于宿主应用私有目录。
 - **嵌入式 QuickJS-NG 懒加载**：内置 `arm64-v8a` 编译的 QuickJS-NG 引擎，限制 16 MB 原生堆上限；仅在换源或自检时启动，空闲超时（默认 60 秒，可选 30–300 秒）后自动销毁归零。
-- **零重型依赖 & 极速冷启动**：纯 Android 原生 View 与 Canvas 矢量自绘 UI（零 AndroidX / Compose / Material / OkHttp 依赖），非主子进程立即 `detach()`，实测主线程同步冷启动耗时仅约 20–26 ms。
+- **零重型依赖 & 极致流畅优化**：纯 Android 原生 View 与 Canvas 矢量自绘 UI（零 AndroidX / Compose / Material / OkHttp 依赖），非主子进程立即 `detach()`；采用配置无锁快照读、冷启动分层懒加载、异步批量日志落盘、资源 ID 与 View 类规则位掩码缓存、以及全可播歌单零 DOM 预过滤，显著降低首页滑动掉帧率与 Java Heap 占用。
 
 ### 2. 落雪音源跨平台替换（支持在线与本地导入）
 - **双渠道脚本导入**：支持直接粘贴 **在线 `http(s)://` 脚本直链**（兼容无 `.js` 后缀及 `?key=...` 参数链接，支持自动识别剪贴板与一键「更新」）或从本地存储导入 `.js` 文件。
 - **播放页轻点歌名换源 & 实际音质同步显示**：在歌曲播放页单击歌曲名称，即可呼出跨平台搜歌与音质选择面板；换源成功后，播放页进度条下方音质栏会自动同步显示当前音源的实际音质名称（如 `Hi-Res`、`24bit`、`母带`、`FLAC`、`320k` 等，并自动保留音效后缀），切回未换源曲目或清除记忆后自动恢复原生文案。
 - **多平台自选 & 最高音质优先**：自动识别脚本支持的平台（`wy` / `tx` / `kg` / `kw` / `mg`），音质标签严格按 `Hi-Res → 24bit → 母带 → FLAC → 全景声+ → 全景声 → 320k → 128k` 从左到右降序排列，默认目标音质为最高档 **`Hi-Res (hires)`** 并支持自动逐级降级。
-- **VIP 自动换源、AES(GZIP) 解码与单曲记忆**：支持 `AES(GZIP)` 加密接口响应解码并修正换源后的真实音频时长与进度条；支持 VIP / 付费曲目按歌名+歌手精确匹配自动换源，并支持勾选「记住此曲替换选择」自动沿用播放与下载。
+- **VIP 自动换源、AES(GZIP) 解码与极速起播**：支持 `AES(GZIP)` 加密接口响应解码并修正换源后的真实音频时长与进度条；支持 VIP / 付费曲目按歌名+歌手精确匹配自动换源（内置本地元数据缓存、多平台主关键词并行竞速检索、单次 RTT `Range` 探测与 HTTP Keep-Alive 复用），并支持勾选「记住此曲替换选择」自动沿用播放与下载。
 
 ### 3. 稳定直达入口 & 网易云原生设置体验
 - **长按侧边栏图标一键直达**：在首页**长按左上角「`≡`」侧边栏图标**（带触觉反馈）即可直接进入全屏沉浸式模块详情页；短按依旧照常打开侧边栏，彻底告别设置页偶发入口不显示问题，修改精简开关返回首页立即生效。
@@ -62,7 +62,7 @@
 ## 详细使用教程
 
 ### 第一步：安装与激活模块
-1. 前往本仓库 [Releases](https://github.com/TimeseekerKK/Uncloud-music-Android/releases) 页面，下载最新版的 `Uncloud-music-Android-v1.2.0-arm64-v8a.apk` 并安装到手机。
+1. 前往本仓库 [Releases](https://github.com/TimeseekerKK/Uncloud-music-Android/releases) 页面，下载最新版的 `Uncloud-music-Android-v1.2.1-arm64-v8a.apk` 并安装到手机。
 2. 打开 **LSPosed 管理器** → 进入「模块」列表 → 找到 **Uncloud-music-Android** 并开启开关。
 3. 在模块作用域中**仅勾选目标音乐应用**，然后强行停止并重新启动应用。
 
