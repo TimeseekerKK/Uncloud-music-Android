@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/Release-v1.2.1-EC4141?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/Release-v1.2.2-EC4141?style=flat-square" />
   <img alt="LibXposed API 102" src="https://img.shields.io/badge/LibXposed-API%20102-262A30?style=flat-square" />
   <img alt="ABI" src="https://img.shields.io/badge/ABI-arm64--v8a-4B5563?style=flat-square" />
   <img alt="Android" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square" />
@@ -26,8 +26,8 @@
 
 ### 1. 极致低运存架构
 - **零独立进程 & 无桌面图标**：不驻留任何后台模块进程（平时 0 MB）；所有配置、脚本与换源记忆均直接存于宿主应用私有目录。
-- **嵌入式 QuickJS-NG 懒加载**：内置 `arm64-v8a` 编译的 QuickJS-NG 引擎，限制 16 MB 原生堆上限；仅在换源或自检时启动，空闲超时（默认 60 秒，可选 30–300 秒）后自动销毁归零。
-- **零重型依赖 & 极致流畅优化**：纯 Android 原生 View 与 Canvas 矢量自绘 UI（零 AndroidX / Compose / Material / OkHttp 依赖），非主子进程立即 `detach()`；采用配置无锁快照读、冷启动分层懒加载、异步批量日志落盘、资源 ID 与 View 类规则位掩码缓存、以及全可播歌单零 DOM 预过滤，显著降低首页滑动掉帧率与 Java Heap 占用。
+- **嵌入式 QuickJS-NG 懒加载 & JNI 直调**：内置 `arm64-v8a` 编译的 QuickJS-NG 引擎，限制 16 MB 原生堆上限，通过原生 `JS_Call`（`nativeCallGlobal`）直调消除大 JSON 转义与重编译开销；仅在换源或自检时启动，空闲超时（默认 60 秒，可选 30–300 秒）后自动销毁归零。
+- **零重型依赖 & 极致流畅优化**：纯 Android 原生 View 与 Canvas 矢量自绘 UI（零 AndroidX / Compose / Material / OkHttp 依赖），非主子进程立即 `detach()`；采用配置无锁快照读、冷启动分层懒加载、异步批量日志落盘、高频反射缓存（含负缓存）、资源 ID 与 View 类规则位掩码缓存、以及全可播歌单零 DOM 预过滤，显著降低首页与播放页掉帧率及整进程内存占用。
 
 ### 2. 落雪音源跨平台替换（支持在线与本地导入）
 - **双渠道脚本导入**：支持直接粘贴 **在线 `http(s)://` 脚本直链**（兼容无 `.js` 后缀及 `?key=...` 参数链接，支持自动识别剪贴板与一键「更新」）或从本地存储导入 `.js` 文件。
@@ -62,7 +62,7 @@
 ## 详细使用教程
 
 ### 第一步：安装与激活模块
-1. 前往本仓库 [Releases](https://github.com/TimeseekerKK/Uncloud-music-Android/releases) 页面，下载最新版的 `Uncloud-music-Android-v1.2.1-arm64-v8a.apk` 并安装到手机。
+1. 前往本仓库 [Releases](https://github.com/TimeseekerKK/Uncloud-music-Android/releases) 页面，下载最新版的 `Uncloud-music-Android-v1.2.2-arm64-v8a.apk` 并安装到手机。
 2. 打开 **LSPosed 管理器** → 进入「模块」列表 → 找到 **Uncloud-music-Android** 并开启开关。
 3. 在模块作用域中**仅勾选目标音乐应用**，然后强行停止并重新启动应用。
 
